@@ -1,0 +1,30 @@
+{"id": "g01", "text": "Someone stole my card and made purchases I did not authorise, and the bank says I am liable.", "product": "credit_card", "urgency": "high"}
+{"id": "g02", "text": "I was charged an annual fee on my credit card that was meant to be waived for the first year.", "product": "credit_card", "urgency": "medium"}
+{"id": "g03", "text": "My rewards points from last year disappeared from my card account.", "product": "credit_card", "urgency": "low"}
+{"id": "g04", "text": "The interest on my credit card went up without any letter telling me.", "product": "credit_card", "urgency": "medium"}
+{"id": "g05", "text": "I disputed a duplicate card charge from an online shop and heard nothing back.", "product": "credit_card", "urgency": "medium"}
+{"id": "g06", "text": "My lender has started foreclosure while my modification application is still under review.", "product": "mortgage", "urgency": "high"}
+{"id": "g07", "text": "My escrow payment increased and the servicer cannot explain the calculation.", "product": "mortgage", "urgency": "medium"}
+{"id": "g08", "text": "After my mortgage moved to a new servicer my payment was marked late.", "product": "mortgage", "urgency": "medium"}
+{"id": "g09", "text": "I need a mortgage payoff statement and the servicer keeps sending me to voicemail.", "product": "mortgage", "urgency": "medium"}
+{"id": "g10", "text": "The bank froze my current account and I cannot buy food for my children.", "product": "bank_account", "urgency": "high"}
+{"id": "g11", "text": "I was charged three overdraft fees on a single day.", "product": "bank_account", "urgency": "medium"}
+{"id": "g12", "text": "A cheque I paid in was reversed a week later with no explanation.", "product": "bank_account", "urgency": "medium"}
+{"id": "g13", "text": "The bank opened a savings account in my name that I never asked for.", "product": "bank_account", "urgency": "medium"}
+{"id": "g14", "text": "The mobile app is slow when I check my account balance.", "product": "bank_account", "urgency": "low"}
+{"id": "g15", "text": "The finance company repossessed my car without any warning.", "product": "personal_loan", "urgency": "high"}
+{"id": "g16", "text": "My car loan contract shows a higher interest rate than the dealer agreed.", "product": "personal_loan", "urgency": "medium"}
+{"id": "g17", "text": "The payday lender keeps taking payments after I cancelled the authority.", "product": "personal_loan", "urgency": "medium"}
+{"id": "g18", "text": "I paid off my auto loan two months ago and still have not received the title.", "product": "personal_loan", "urgency": "medium"}
+{"id": "g19", "text": "A debt collector threatened to have me arrested at work.", "product": "debt_collection", "urgency": "high"}
+{"id": "g20", "text": "A collection agency is chasing a debt that belongs to my late father.", "product": "debt_collection", "urgency": "medium"}
+{"id": "g21", "text": "Collectors call me every morning before 7am about a debt I already settled.", "product": "debt_collection", "urgency": "medium"}
+{"id": "g22", "text": "I asked the collector for proof of the debt and they ignored my letter.", "product": "debt_collection", "urgency": "medium"}
+{"id": "g23", "text": "My credit report shows a loan I never applied for; I think it is identity theft.", "product": "credit_report", "urgency": "high"}
+{"id": "g24", "text": "The credit bureau refused to correct a late payment that was never late.", "product": "credit_report", "urgency": "medium"}
+{"id": "g25", "text": "My credit report lists an old address that is not mine.", "product": "credit_report", "urgency": "medium"}
+{"id": "g26", "text": "There is a hard enquiry on my report from a company I do not recognise.", "product": "credit_report", "urgency": "medium"}
+{"id": "g27", "text": "I have a question about how my credit score is calculated.", "product": "credit_report", "urgency": "low"}
+{"id": "g28", "text": "I am elderly and the bank closed my account without telling me, and my pension cannot be paid in.", "product": "bank_account", "urgency": "high"}
+{"id": "g29", "text": "The mortgage company charged me for home insurance I already have.", "product": "mortgage", "urgency": "medium"}
+{"id": "g30", "text": "My card was declined abroad even though I told the bank I was travelling.", "product": "credit_card", "urgency": "medium"}

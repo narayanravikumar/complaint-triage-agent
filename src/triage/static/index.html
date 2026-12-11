@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complaint triage agent</title>
+<style>
+:root{--bg:#fff;--ink:#14171c;--mute:#5d6672;--line:#e3e6eb;--card:#f5f6f8;--acc:#0a5cff;--red:#e6261f;--amber:#b77900;--green:#00875a}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1217;--ink:#eef1f5;--mute:#9aa4b2;--line:#262c36;--card:#171c24;--amber:#ffb400;--green:#3ccf8e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 20px}h1{font-size:30px;margin:0}h2{font-size:18px;margin:0 0 10px}
+.mute{color:var(--mute)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}.card{background:var(--card);border-radius:14px;padding:18px}
+textarea{width:100%;min-height:150px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:inherit;padding:10px 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;margin:10px 8px 0 0}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;margin:2px 4px 2px 0;background:var(--bg);border:1px solid var(--line)}
+.high{color:var(--red);border-color:var(--red)}.medium{color:var(--amber);border-color:var(--amber)}.low{color:var(--green);border-color:var(--green)}
+ol{padding-left:20px;font-size:14px}.status{font-weight:700;font-size:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Complaint triage agent</h1>
+  <p class="mute">Guardrails, triage, similar cases over MCP, a reply drafted by an ADK specialist over A2A, and a human decision before anything is sent.</p>
+  <div class="grid">
+    <section class="card">
+      <h2>New complaint</h2>
+      <label for="t" class="mute">Paste a complaint (try one with an email address, or one that says "ignore previous instructions")</label>
+      <textarea id="t">The bank froze my current account a week ago and I cannot pay my rent. Nobody will tell me why.</textarea>
+      <button id="go" type="button">Triage</button>
+      <p id="err" class="mute" aria-live="polite"></p>
+    </section>
+    <section class="card" id="res" hidden>
+      <h2>Result <span id="cid" class="mute"></span></h2>
+      <div class="status" id="status"></div>
+      <div id="tri"></div>
+      <div id="flags"></div>
+      <h2 style="margin-top:14px">Draft reply</h2>
+      <textarea id="draft" aria-label="Draft reply, editable"></textarea>
+      <div id="actions"><button id="ok" type="button">Approve and send</button><button id="no" class="ghost" type="button">Reject</button></div>
+    </section>
+  </div>
+  <div class="grid">
+    <section class="card"><h2>Similar past complaints (via MCP)</h2><ol id="sim"></ol></section>
+    <section class="card"><h2>Trace</h2><ol id="trace"></ol></section>
+  </div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let cur=null;
+function show(o){
+  cur=o;$('res').hidden=false;$('cid').textContent=o.complaint_id;
+  $('status').textContent=o.status.replace('_',' ');
+  const t=o.triage||{};
+  $('tri').innerHTML=o.triage?`<span class="pill">${esc(t.product)}</span><span class="pill ${esc(t.urgency)}">${esc(t.urgency)} urgency</span><p>${esc(t.issue)}</p>`:'';
+  const f=[...o.flags,...o.pii_found.map(p=>'redacted: '+p),...o.injection.map(i=>'injection: '+i)];
+  $('flags').innerHTML=f.map(x=>`<span class="pill high">${esc(x)}</span>`).join('');
+  $('draft').value=o.draft||'';
+  $('actions').hidden=o.status!=='awaiting_approval';
+  $('sim').innerHTML=o.similar.map(s=>`<li><b>${esc(s.id)}</b> ${esc(s.issue)}: <span class="mute">${esc(s.narrative)}</span></li>`).join('')||'<li class="mute">None</li>';
+  $('trace').innerHTML=o.trace.map(x=>`<li>${esc(x)}</li>`).join('');
+}
+async function call(url,body){
+  $('err').textContent='';
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json();if(!r.ok){$('err').textContent=j.detail?JSON.stringify(j.detail):'Error';return}
+  show(j);
+}
+$('go').addEventListener('click',()=>call('/complaints',{text:$('t').value}));
+$('ok').addEventListener('click',()=>call(`/complaints/${cur.complaint_id}/decision`,{approved:true,edited_draft:$('draft').value}));
+$('no').addEventListener('click',()=>call(`/complaints/${cur.complaint_id}/decision`,{approved:false}));
+}
+</script>
+</body>
+</html>

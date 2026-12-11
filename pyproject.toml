@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "complaint-triage-agent"
+version = "0.1.0"
+description = "Multi agent complaint triage: LangGraph orchestrator, MCP data access, ADK specialist over A2A, guardrails and human approval"
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=1.3,<2",
+  "mcp>=2.3,<3",
+  "google-adk>=2.16,<3",
+  "a2a-sdk[http-server]>=1.4,<2",
+  "google-genai>=1.0",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27", "ruff>=0.4", "mypy>=1.10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+triage = ["static/*.html"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/triage/guardrails.py" = ["E501"]
+"src/triage/classifier.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
